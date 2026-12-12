@@ -12,7 +12,9 @@ schedules:
       include:
         - main
     always: true
-
+variables:
+  AGENT_USE_NODE24: 'true'
+  AGENT_USE_NODE20_1: 'false'
 resources:
   pipelines:
     - pipeline: dotnetwebsite
@@ -35,8 +37,8 @@ extends:
         cfsClean:
           enabled: true
     pool:
-      name: AzurePipelines-EO
-      image: 1ESPT-Windows2025
+      name: dotnetwebsite-dev-cloudtesthostedpool
+      image: win2025-1es-pool
       os: windows
     customBuildTags:
       - ES365AIMigrationTooling
